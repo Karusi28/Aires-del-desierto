@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aires del Desierto | Venta e Instalación de Aires Acondicionados en Mexicali</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0A2540',
+                            primary: '#0284C7',
+                            light: '#E0F2FE',
+                            accent: '#F97316',
+                            accentHover: '#EA580C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animaciones suaves y utilidades personalizadas */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+        }
+        .hero-pattern {
+            background-color: #0A2540;
+            background-image: radial-gradient(circle at 80% 20%, rgba(2, 132, 199, 0.35) 0%, transparent 50%),
+                              radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.2) 0%, transparent 45%);
+        }
+        /* Ocultar scrollbar en filtros horizontales en móvil */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- ==================== BARRA DE NAVEGACIÓN ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-slate-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logotipo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-800 flex items-center justify-center text-white shadow-lg shadow-sky-500/30 group-hover:scale-105 transition-transform">
+                        <i data-lucide="snowflake" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-extrabold tracking-tight text-brand-dark leading-none">
+                            Aires del <span class="text-brand-primary">Desierto</span>
+                        </span>
+                        <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Mexicali, B.C.</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#catalogo" class="text-sm font-semibold text-slate-600 hover:text-brand-primary transition-colors">Catálogo</a>
+                    <a href="#calculadora" class="text-sm font-semibold text-slate-600 hover:text-brand-primary transition-colors">Calculadora de Toneladas</a>
+                    <a href="#servicios" class="text-sm font-semibold text-slate-600 hover:text-brand-primary transition-colors">Servicios</a>
+                    <a href="#contacto" class="text-sm font-semibold text-slate-600 hover:text-brand-primary transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Botones de Acción -->
+                <div class="flex items-center gap-3">
+                    <!-- Botón Carrito -->
+                    <button onclick="toggleCart()" class="relative p-2.5 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-brand-primary transition-colors" aria-label="Ver carrito">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 bg-brand-accent text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                    </button>
+
+                    <!-- Botón Cotización Rápida -->
+                    <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 bg-brand-accent hover:bg-brand-accentHover text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md shadow-orange-500/25 transition-all hover:-translate-y-0.5">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                        <span>Cotizar Ahora</span>
+                    </a>
+
+                    <!-- Botón Menú Móvil -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100" aria-label="Menú">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#catalogo" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-sky-50 hover:text-brand-primary">Catálogo de Equipos</a>
+            <a href="#calculadora" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-sky-50 hover:text-brand-primary">Calculadora de Toneladas</a>
+            <a href="#servicios" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-sky-50 hover:text-brand-primary">Servicios Técnicos</a>
+            <a href="#contacto" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-sky-50 hover:text-brand-primary">Contacto y Ubicación</a>
+            <div class="pt-2">
+                <a href="https://wa.me/526861445705?text=Hola%20Aires%20del%20Desierto,%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" class="w-full flex items-center justify-center gap-2 bg-brand-accent text-white font-bold py-3 rounded-xl">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    Cotizar por WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== SECCIÓN HERO ==================== -->
+    <section class="hero-pattern pt-32 pb-20 lg:pt-40 lg:pb-28 text-white overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Texto Principal -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-200 text-xs sm:text-sm font-semibold">
+                        <i data-lucide="sun" class="w-4 h-4 text-orange-400"></i>
+                        <span>Especialistas en el clima extremo de Mexicali</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Equipa tu hogar o negocio con el <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-cyan-200">mejor clima</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Venta, instalación certificada y mantenimiento de minisplits Inverter y equipos centrales. Máximo enfriamiento incluso a <strong class="text-white">50°C</strong> con hasta <strong class="text-sky-300">60% de ahorro</strong> en tu recibo de CFE.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#catalogo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-accent hover:bg-brand-accentHover text-white font-bold px-8 py-4 rounded-2xl shadow-lg shadow-orange-500/30 transition-all hover:-translate-y-0.5 text-base">
+                            <span>Ver Catálogo y Precios</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#calculadora" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-semibold px-7 py-4 rounded-2xl transition-all text-base">
+                            <i data-lucide="calculator" class="w-5 h-5 text-sky-300"></i>
+                            <span>Calcular Toneladas</span>
+                        </a>
+                    </div>
+
+                    <!-- Beneficios rápidos -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 text-left">
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-sky-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="text-sm font-bold text-white">Garantía Oficial</p>
+                                <p class="text-xs text-slate-400">Hasta 10 años en compresor</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="zap" class="w-5 h-5 text-orange-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="text-sm font-bold text-white">Alta Eficiencia</p>
+                                <p class="text-xs text-slate-400">Tecnología Inverter SEER 20+</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="wrench" class="w-5 h-5 text-sky-400 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="text-sm font-bold text-white">Instalación Rápida</p>
+                                <p class="text-xs text-slate-400">Técnicos certificados</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ilustración Estilizada / Tarjeta de Clima -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Resplandor decorativo -->
+                        <div class="absolute -inset-4 bg-gradient-to-r from-sky-500 to-cyan-400 rounded-3xl blur-2xl opacity-30"></div>
+                        
+                        <div class="relative bg-slate-900/80 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                            <!-- Ilustración SVG de Minisplit Moderno -->
+                            <div class="bg-gradient-to-b from-sky-950 to-slate-900 rounded-2xl p-6 border border-sky-500/20 mb-6 relative overflow-hidden">
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-sky-300 bg-sky-500/20 px-3 py-1 rounded-full">Modo Turbo Frío</span>
+                                    <span class="text-2xl font-extrabold text-white">18°C</span>
+                                </div>
+                                
+                                <!-- SVG Unidad Interior Minisplit -->
+                                <svg viewBox="0 0 360 130" class="w-full h-auto drop-shadow-lg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Cuerpo del Minisplit -->
+                                    <rect x="10" y="15" width="340" height="68" rx="16" fill="url(#acBody)" stroke="#BAE6FD" stroke-width="1.5"/>
+                                    <!-- Línea cromada -->
+                                    <path d="M12 58H348" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.6"/>
+                                    <!-- Display Digital -->
+                                    <rect x="275" y="28" width="46" height="20" rx="6" fill="#0F172A"/>
+                                    <text x="298" y="42" fill="#38BDF8" font-family="Inter, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">18°C</text>
+                                    <!-- Rejilla inferior -->
+                                    <rect x="28" y="66" width="304" height="10" rx="4" fill="#0284C7" fill-opacity="0.35"/>
+                                    <!-- Ondas de aire fresco -->
+                                    <path d="M60 92C60 105 50 112 45 120" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/>
+                                    <path d="M120 92C120 108 112 115 108 124" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M180 92C180 108 180 116 180 125" stroke="#BAE6FD" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M240 92C240 108 248 115 252 124" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M300 92C300 105 310 112 315 120" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4"/>
+                                    <defs>
+                                        <linearGradient id="acBody" x1="180" y1="15" x2="180" y2="83" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#FFFFFF"/>
+                                            <stop offset="1" stop-color="#E2E8F0"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+
+                            <!-- Comparativa clima Mexicali -->
+                            <div class="grid grid-cols-2 gap-3 mb-6">
+                                <div class="bg-orange-500/15 border border-orange-400/30 rounded-2xl p-3.5">
+                                    <div class="flex items-center gap-2 text-orange-300 text-xs font-semibold mb-1">
+                                        <i data-lucide="thermometer-sun" class="w-4 h-4"></i>
+                                        <span>Exterior Mexicali</span>
+                                    </div>
+                                    <p class="text-2xl font-extrabold text-white">48°C <span class="text-xs font-normal text-orange-200">Verano</span></p>
+                                </div>
+                                <div class="bg-sky-500/15 border border-sky-400/30 rounded-2xl p-3.5">
+                                    <div class="flex items-center gap-2 text-sky-300 text-xs font-semibold mb-1">
+                                        <i data-lucide="snowflake" class="w-4 h-4"></i>
+                                        <span>Tu Interior</span>
+                                    </div>
+                                    <p class="text-2xl font-extrabold text-white">21°C <span class="text-xs font-normal text-sky-200">Confort</span></p>
+                                </div>
+                            </div>
+
+                            <!-- Marcas -->
+                            <div>
+                                <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold mb-3 text-center">Distribuidores Autorizados</p>
+                                <div class="flex flex-wrap justify-center gap-2 text-xs font-bold text-slate-200">
+                                    <span class="px-3 py-1.5 rounded-lg bg-white/10">MIRAGE</span>
+                                    <span class="px-3 py-1.5 rounded-lg bg-white/10">MIDEA</span>
+                                    <span class="px-3 py-1.5 rounded-lg bg-white/10">TRANE</span>
+                                    <span class="px-3 py-1.5 rounded-lg bg-white/10">CARRIER</span>
+                                    <span class="px-3 py-1.5 rounded-lg bg-white/10">LG</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CATÁLOGO DE EQUIPOS ==================== -->
+    <section id="catalogo" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-brand-primary font-bold text-sm uppercase tracking-wider">Catálogo 2026</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">Equipos de Aire Acondicionado</h2>
+            <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                Precios en Pesos Mexicanos (MXN) con IVA incluido. Selecciona la capacidad ideal o agrega equipos a tu cotización.
+            </p>
+        </div>
+
+        <!-- Filtros Interactivos -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10" id="filter-buttons">
+            <button onclick="filterProducts('all')" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-dark text-white shadow-md transition-all">
+                Todos los Equipos
+            </button>
+            <button onclick="filterProducts('1ton')" data-filter="1ton" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-brand-primary transition-all">
+                1 Tonelada (12k BTU)
+            </button>
+            <button onclick="filterProducts('1.5ton')" data-filter="1.5ton" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-brand-primary transition-all">
+                1.5 Toneladas (18k BTU)
+            </button>
+            <button onclick="filterProducts('2ton')" data-filter="2ton" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-brand-primary transition-all">
+                2 Toneladas (24k BTU)
+            </button>
+            <button onclick="filterProducts('inverter')" data-filter="inverter" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-brand-primary transition-all">
+                ⚡ Solo Inverter
+            </button>
+            <button onclick="filterProducts('estandar')" data-filter="estandar" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-brand-primary transition-all">
+                Estándar On/Off
+            </button>
+        </div>
+
+        <!-- Grid de Productos -->
+        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Las tarjetas se renderizan dinámicamente con JavaScript -->
+        </div>
+    </section>
+
+    <!-- ==================== CALCULADORA DE TONELADAS / BTU ==================== -->
+    <section id="calculadora" class="py-20 bg-gradient-to-b from-sky-50 to-white border-y border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brand-primary font-bold text-sm uppercase tracking-wider">Herramienta Gratuita</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">Calculadora de Capacidad (BTU / Toneladas)</h2>
+                <p class="text-slate-600 mt-3">
+                    Calculamos la capacidad exacta considerando las altas temperaturas de Mexicali para que tu equipo enfríe rápido y sin forzarse.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <!-- Formulario de Cálculo -->
+                <div class="lg:col-span-7 p-6 sm:p-10 space-y-6">
+                    <!-- Metros Cuadrados -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="calc-area" class="text-sm font-bold text-slate-700">1. Área de la habitación (m²)</label>
+                            <span id="area-display" class="text-lg font-extrabold text-brand-primary bg-sky-50 px-3 py-1 rounded-lg">20 m²</span>
+                        </div>
+                        <input type="range" id="calc-area" min="8" max="75" value="20" oninput="calculateCapacity()" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-sky-600">
+                        <div class="flex justify-between text-xs text-slate-400 mt-1">
+                            <span>8 m² (Recámara chica)</span>
+                            <span>35 m² (Sala/Comedor)</span>
+                            <span>75 m² (Local/Planta baja)</span>
+                        </div>
+                    </div>
+
+                    <!-- Nivel de Calor / Aislamiento -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2.5">2. Exposición al sol y aislamiento</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="heat-level" value="normal" onchange="calculateCapacity()" class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-brand-primary peer-checked:bg-sky-50/70 transition-all text-center">
+                                    <p class="text-sm font-bold text-slate-800">Buen Aislamiento</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">Planta baja / Sombra</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="heat-level" value="mexicali" checked onchange="calculateCapacity()" class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-brand-primary peer-checked:bg-sky-50/70 transition-all text-center">
+                                    <p class="text-sm font-bold text-slate-800">Clima Mexicali</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">Sol directo moderado</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="heat-level" value="extremo" onchange="calculateCapacity()" class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-brand-primary peer-checked:bg-sky-50/70 transition-all text-center">
+                                    <p class="text-sm font-bold text-slate-800">Calor Extremo</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">Segundo piso / Ventanales</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Número de Personas -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="calc-people" class="text-sm font-bold text-slate-700">3. Personas habituales en el espacio</label>
+                            <span id="people-display" class="text-sm font-bold text-slate-700 bg-slate-100 px-3 py-1 rounded-lg">2 personas</span>
+                        </div>
+                        <input type="range" id="calc-people" min="1" max="15" value="2" oninput="calculateCapacity()" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-sky-600">
+                    </div>
+                </div>
+
+                <!-- Panel de Resultado -->
+                <div class="lg:col-span-5 bg-brand-dark text-white p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-sky-500/20 rounded-full blur-2xl"></div>
+                    
+                    <div>
+                        <span class="inline-block text-xs font-bold uppercase tracking-wider text-sky-300 bg-sky-500/20 px-3 py-1 rounded-full mb-4">
+                            Capacidad Recomendada
+                        </span>
+                        <div class="flex items-baseline gap-3">
+                            <h3 id="result-tons" class="text-4xl sm:text-5xl font-extrabold text-white">1.5 Toneladas</h3>
+                        </div>
+                        <p id="result-btu" class="text-sky-300 font-semibold text-lg mt-1">18,000 BTU/h</p>
+                        
+                        <p id="result-advice" class="text-sm text-slate-300 mt-4 leading-relaxed bg-white/5 p-4 rounded-2xl border border-white/10">
+                            Para 20 m² en clima cálido de Mexicali, un equipo de 1.5 Toneladas Inverter garantiza enfriamiento rápido y menor consumo eléctrico.
+                        </p>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-white/10 space-y-3 relative z-10">
+                        <button onclick="filterByCalculation()" class="w-full flex items-center justify-center gap-2 bg-brand-accent hover:bg-brand-accentHover text-white font-bold py-3.5 px-6 rounded-xl shadow-lg transition-all">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                            <span id="result-btn-text">Ver Equipos de 1.5 Toneladas</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN DE SERVICIOS ==================== -->
+    <section id="servicios" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-brand-primary font-bold text-sm uppercase tracking-wider">Soluciones Integrales</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">Nuestros Servicios Especializados</h2>
+            <p class="text-slate-600 mt-3">
+                Atendemos residencias, comercios e industria en toda la ciudad de Mexicali y su valle.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Servicio 1 -->
+            <div class="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                <div class="w-14 h-14 rounded-2xl bg-sky-100 text-brand-primary flex items-center justify-center mb-5">
+                    <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-xl font-bold text-brand-dark mb-2">Venta de Equipos</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                    Minisplits Inverter, estándar, equipos de paquete y centrales de las mejores marcas con entrega a domicilio en Mexicali.
+                </p>
+                <a href="#catalogo" class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-primary hover:underline">
+                    <span>Explorar catálogo</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <!-- Servicio 2 -->
+            <div class="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                <div class="w-14 h-14 rounded-2xl bg-orange-100 text-brand-accent flex items-center justify-center mb-5">
+                    <i data-lucide="drill" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-xl font-bold text-brand-dark mb-2">Instalación Certificada</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                    Instalación básica y especializada con bomba de vacío, tubería de cobre, bases reforzadas y validación de garantía de fábrica.
+                </p>
+                <a href="https://wa.me/526861445705?text=Hola%20Aires%20del%20Desierto,%20necesito%20cotizar%20una%20instalaci%C3%B3n%20de%20aire%20acondicionado." target="_blank" class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-accent hover:underline">
+                    <span>Agendar instalación</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <!-- Servicio 3 -->
+            <div class="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                <div class="w-14 h-14 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center mb-5">
+                    <i data-lucide="sparkles" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-xl font-bold text-brand-dark mb-2">Mantenimiento Preventivo</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                    Limpieza profunda con hidrolavadora de serpentines, turbinas y charola de desagüe. Evita malos olores y reduce el consumo de luz.
+                </p>
+                <a href="https://wa.me/526861445705?text=Hola%20Aires%20del%20Desierto,%20quiero%20agendar%20un%20mantenimiento%20preventivo." target="_blank" class="inline-flex items-center gap-1.5 text-sm font-bold text-cyan-700 hover:underline">
+                    <span>Solicitar servicio</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <!-- Servicio 4 -->
+            <div class="bg-white p-7 rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-800 flex items-center justify-center mb-5">
+                    <i data-lucide="wrench" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-xl font-bold text-brand-dark mb-2">Reparación y Diagnóstico</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                    Solución a códigos de error en tarjetas Inverter, recarga de gas refrigerante R410A/R32, cambio de capacitores y sensores.
+                </p>
+                <a href="https://wa.me/526861969040?text=Hola%20Aires%20del%20Desierto,%20necesito%20revisi%C3%B3n%20o%20reparaci%C3%B3n%20de%20mi%20equipo." target="_blank" class="inline-flex items-center gap-1.5 text-sm font-bold text-blue-800 hover:underline">
+                    <span>Reportar falla</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACTO Y COTIZACIÓN ==================== -->
+    <section id="contacto" class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Información de Contacto -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-sky-400 font-bold text-sm uppercase tracking-wider">Atención Inmediata</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold">Contáctanos en Mexicali</h2>
+                    <p class="text-slate-300 leading-relaxed">
+                        ¿Tienes dudas sobre qué equipo elegir o necesitas una visita técnica? Comunícate directamente por teléfono, WhatsApp o envíanos un mensaje.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <!-- Teléfono 1 -->
+                        <a href="https://wa.me/526861445705?text=Hola%20Aires%20del%20Desierto,%20me%20gustar%C3%ADa%20informaci%C3%B3n." target="_blank" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <i data-lucide="phone-call" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">Ventas y WhatsApp Directo</p>
+                                <p class="text-lg font-bold text-white">686 144 5705</p>
+                            </div>
+                        </a>
+
+                        <!-- Teléfono 2 -->
+                        <a href="https://wa.me/526861969040?text=Hola%20Aires%20del%20Desierto,%20me%20gustar%C3%ADa%20cotizar%20un%20servicio." target="_blank" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                <i data-lucide="headphones" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">Soporte Técnico e Instalaciones</p>
+                                <p class="text-lg font-bold text-white">686 196 9040</p>
+                            </div>
+                        </a>
+
+                        <!-- Ubicación -->
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="w-12 h-12 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium">Cobertura</p>
+                                <p class="text-base font-bold text-white">Mexicali, Baja California y Valle</p>
+                                <p class="text-xs text-slate-400">Lunes a Sábado: 8:00 AM - 7:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de Contacto -->
+                <div class="lg:col-span-7 bg-white text-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                    <h3 class="text-2xl font-extrabold text-brand-dark mb-2">Solicita tu Cotización</h3>
+                    <p class="text-sm text-slate-500 mb-6">Completa tus datos y te responderemos a la brevedad.</p>
+
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Nombre Completo *</label>
+                                <input type="text" id="contact-name" required placeholder="Ej. Carlos Mendoza" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-sky-200 outline-none transition-all text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Teléfono / WhatsApp *</label>
+                                <input type="tel" id="contact-phone" required placeholder="Ej. 686 123 4567" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-sky-200 outline-none transition-all text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Servicio de Interés</label>
+                                <select id="contact-service" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-sky-200 outline-none transition-all text-sm bg-white">
+                                    <option value="Compra de Equipo + Instalación">Compra de Equipo + Instalación</option>
+                                    <option value="Solo Compra de Equipo">Solo Compra de Equipo</option>
+                                    <option value="Instalación de Equipo Propio">Instalación de Equipo Propio</option>
+                                    <option value="Mantenimiento Preventivo">Mantenimiento Preventivo</option>
+                                    <option value="Reparación / Diagnóstico">Reparación / Diagnóstico</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Colonia o Zona en Mexicali</label>
+                                <input type="text" id="contact-zone" placeholder="Ej. Zona Dorada, San Pedro, Centro..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-sky-200 outline-none transition-all text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Detalles Adicionales</label>
+                            <textarea id="contact-message" rows="3" placeholder="Indícanos si requieres 110V o 220V, capacidad en toneladas o detalles de tu espacio..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-brand-primary focus:ring-2 focus:ring-sky-200 outline-none transition-all text-sm"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <button type="submit" class="flex-1 bg-brand-primary hover:bg-sky-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Enviar Solicitud</span>
+                            </button>
+                            <button type="button" onclick="sendContactToWhatsApp()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Enviar por WhatsApp</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-sky-600 flex items-center justify-center text-white">
+                    <i data-lucide="snowflake" class="w-5 h-5"></i>
+                </div>
+                <span class="text-lg font-bold text-white">Aires del Desierto</span>
+            </div>
+            <p class="text-sm text-center md:text-left">
+                © 2026 Aires del Desierto Mexicali. Todos los derechos reservados. Precios sujetos a disponibilidad.
+            </p>
+            <div class="flex items-center gap-4 text-sm font-medium">
+                <a href="tel:6861445705" class="hover:text-white transition-colors">686 144 5705</a>
+                <span>•</span>
+                <a href="tel:6861969040" class="hover:text-white transition-colors">686 196 9040</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÓN FLOTANTE DE WHATSAPP ==================== -->
+    <a href="https://wa.me/526861445705?text=Hola%20Aires%20del%20Desierto,%20quisiera%20cotizar%20un%20aire%20acondicionado." target="_blank" aria-label="Chat en WhatsApp" class="fixed bottom-6 right-6 z-30 flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-4 py-3.5 rounded-full shadow-xl shadow-emerald-500/30 transition-all hover:scale-105">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+        <span class="hidden sm:inline text-sm">WhatsApp</span>
+    </a>
+
+    <!-- ==================== CARRITO DE COMPRAS LATERAL (DRAWER) ==================== -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header del Carrito -->
+        <div class="p-6 border-b border-slate-200 flex justify-between items-center bg-slate-50">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-cart" class="w-5 h-5 text-brand-primary"></i>
+                <h3 class="text-lg font-extrabold text-brand-dark">Tu Cotización / Pedido</h3>
+            </div>
+            <button onclick="toggleCart()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-200 transition-colors" aria-label="Cerrar carrito">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Lista de Productos en el Carrito -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Renderizado dinámico -->
+        </div>
+
+        <!-- Opción de Instalación y Totales -->
+        <div id="cart-footer" class="p-6 border-t border-slate-200 bg-slate-50 space-y-4">
+            <!-- Checkbox Instalación -->
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-slate-200 cursor-pointer hover:border-brand-primary transition-colors">
+                <input type="checkbox" id="include-installation" onchange="renderCart()" class="mt-1 w-4 h-4 text-brand-primary rounded accent-sky-600">
+                <div class="text-xs">
+                    <span class="font-bold text-slate-800 block">Incluir Instalación Básica ($2,200 MXN c/u)</span>
+                    <span class="text-slate-500">Incluye kit de tubería estándar (hasta 3m), vacío y puesta en marcha.</span>
+                </div>
+            </label>
+
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-slate-600">
+                    <span>Subtotal Equipos:</span>
+                    <span id="cart-subtotal" class="font-semibold">$0 MXN</span>
+                </div>
+                <div id="installation-row" class="hidden flex justify-between text-slate-600">
+                    <span>Instalación Básica:</span>
+                    <span id="cart-installation-cost" class="font-semibold">$0 MXN</span>
+                </div>
+                <div class="flex justify-between text-lg font-extrabold text-brand-dark pt-2 border-t border-slate-200">
+                    <span>Total Estimado:</span>
+                    <span id="cart-total">$0 MXN</span>
+                </div>
+            </div>
+
+            <!-- Botones de Envío por WhatsApp -->
+            <div class="space-y-2.5 pt-1">
+                <button onclick="checkoutWhatsApp('526861445705')" class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-emerald-600/20 transition-all">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Enviar Pedido (686 144 5705)</span>
+                </button>
+                <button onclick="checkoutWhatsApp('526861969040')" class="w-full flex items-center justify-center gap-2 bg-brand-dark hover:bg-slate-800 text-white font-semibold py-3 px-4 rounded-xl transition-all text-sm">
+                    <i data-lucide="phone" class="w-4 h-4 text-sky-400"></i>
+                    <span>Enviar a Línea 2 (686 196 9040)</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== NOTIFICACIÓN TOAST (Sin alert()) ==================== -->
+    <div id="toast-notification" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-brand-dark text-white px-5 py-3 rounded-2xl shadow-2xl border border-white/10 flex items-center gap-3 opacity-0 pointer-events-none transition-all duration-300">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+        <span id="toast-message" class="text-sm font-semibold">Equipo agregado a tu cotización</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Base de datos de productos de Aires del Desierto
+        const products = [
+            {
+                id: 1,
+                name: "Mirage Magnum 22 Inverter",
+                brand: "MIRAGE",
+                capacityTag: "1ton",
+                capacityLabel: "1 Tonelada (12,000 BTU)",
+                typeTag: "inverter",
+                typeLabel: "Inverter SEER 21",
+                voltage: "110V / 220V",
+                price: 7890,
+                badge: "Más Vendido",
+                badgeColor: "bg-orange-500",
+                features: ["Ahorro hasta 60% luz", "Wi-Fi Ready", "Enfriamiento rápido 50°C"]
+            },
+            {
+                id: 2,
+                name: "Midea Forest Inverter Xtreme",
+                brand: "MIDEA",
+                capacityTag: "1ton",
+                capacityLabel: "1 Tonelada (12,000 BTU)",
+                typeTag: "inverter",
+                typeLabel: "Inverter SEER 20",
+                voltage: "220V",
+                price: 7450,
+                badge: "Ultra Silencioso",
+                badgeColor: "bg-sky-600",
+                features: ["Recubrimiento anticorrosivo", "Modo Eco Nocturno", "Gas Ecológico R410A"]
+            },
+            {
+                id: 3,
+                name: "Mirage Life 12+ Estándar",
+                brand: "MIRAGE",
+                capacityTag: "1ton",
+                capacityLabel: "1 Tonelada (12,000 BTU)",
+                typeTag: "estandar",
+                typeLabel: "Estándar On/Off SEER 13",
+                voltage: "110V",
+                price: 5990,
+                badge: "Económico",
+                badgeColor: "bg-slate-700",
+                features: ["Conexión 110V residencial", "Filtro antibacterial", "Diseño compacto"]
+            },
+            {
+                id: 4,
+                name: "Trane High Efficiency Inverter",
+                brand: "TRANE",
+                capacityTag: "1.5ton",
+                capacityLabel: "1.5 Toneladas (18,000 BTU)",
+                typeTag: "inverter",
+                typeLabel: "Inverter SEER 20",
+                voltage: "220V",
+                price: 11490,
+                badge: "Ideal Mexicali",
+                badgeColor: "bg-orange-500",
+                features: ["Compresor de uso rudo", "Ideal para recámaras amplias", "10 años garantía compresor"]
+            },
+            {
+                id: 5,
+                name: "Carrier XPower Gold Inverter",
+                brand: "CARRIER",
+                capacityTag: "1.5ton",
+                capacityLabel: "1.5 Toneladas (18,000 BTU)",
+                typeTag: "inverter",
+                typeLabel: "Inverter SEER 19",
+                voltage: "220V",
+                price: 10890,
+                badge: "Alta Durabilidad",
+                badgeColor: "bg-sky-600",
+                features: ["Serpentín Gold Fin", "Flujo de aire 3D", "Reinició automático"]
+            },
+            {
+                id: 6,
+                name: "LG DualCool Inverter",
+                brand: "LG",
+                capacityTag: "2ton",
+                capacityLabel: "2 Toneladas (24,000 BTU)",
+                typeTag: "inverter",
+                typeLabel: "Dual Inverter SEER 21",
+                voltage: "220V",
+                price: 14990,
+                badge: "Potencia Máxima",
+                badgeColor: "bg-orange-500",
+                features: ["Control Wi-Fi LG ThinQ", "Para sala/comedor amplio", "Enfriamiento 40% más rápido"]
+            },
+            {
+                id: 7,
+                name: "Mirage V32 Inverter",
+                brand: "MIRAGE",
+                capacityTag: "2ton",
+                capacityLabel: "2 Toneladas (24,000 BTU)",
+                typeTag: "inverter",
+                typeLabel: "Inverter SEER 19",
+                voltage: "220V",
+                price: 13650,
+                badge: "Gran Cobertura",
+                badgeColor: "bg-sky-600",
+                features: ["Gas R32 de última generación", "Alto rendimiento térmico", "Display oculto LED"]
+            },
+            {
+                id: 8,
+                name: "Midea Everest Estándar",
+                brand: "MIDEA",
+                capacityTag: "2ton",
+                capacityLabel: "2 Toneladas (24,000 BTU)",
+                typeTag: "estandar",
+                typeLabel: "Estándar On/Off SEER 13",
+                voltage: "220V",
+                price: 10990,
+                badge: "Uso Comercial/Hogar",
+                badgeColor: "bg-slate-700",
+                features: ["Enfriamiento inmediato", "Fácil mantenimiento", "Refacciones disponibles"]
+            }
+        ];
+
+        // Estado del carrito
+        let cart = [];
+        let currentRecommendedFilter = '1.5ton';
+
+        // Formatear moneda MXN
+        function formatMXN(amount) {
+            return '$' + amount.toLocaleString('es-MX') + ' MXN';
+        }
+
+        // Renderizar tarjetas del catálogo
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+
+            const filtered = products.filter(product => {
+                if (filter === 'all') return true;
+                if (filter === 'inverter' || filter === 'estandar') return product.typeTag === filter;
+                return product.capacityTag === filter;
+            });
+
+            filtered.forEach(product => {
+                const whatsappSingleText = encodeURIComponent(
+                    `Hola Aires del Desierto, me interesa cotizar el equipo:\n• *${product.name}* (${product.capacityLabel}, ${product.voltage}) - Precio: ${formatMXN(product.price)}`
+                );
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group';
+                card.innerHTML = `
+                    <div>
+                        <!-- Cabecera visual con SVG de unidad -->
+                        <div class="bg-gradient-to-br from-slate-100 to-sky-50 p-6 relative border-b border-slate-100">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-xs font-extrabold tracking-wider text-brand-dark bg-white px-3 py-1 rounded-lg shadow-xs border border-slate-200/60">
+                                    ${product.brand}
+                                </span>
+                                <span class="text-xs font-bold text-white ${product.badgeColor} px-3 py-1 rounded-full shadow-xs">
+                                    ${product.badge}
+                                </span>
+                            </div>
+
+                            <!-- SVG Ilustración Minisplit -->
+                            <div class="py-2 group-hover:scale-105 transition-transform duration-300">
+                                <svg viewBox="0 0 300 85" class="w-full h-20 mx-auto drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="15" y="10" width="270" height="54" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+                                    <path d="M16 45H284" stroke="#0284C7" stroke-width="1.5" stroke-opacity="0.5"/>
+                                    <rect x="225" y="20" width="38" height="16" rx="4" fill="#0F172A"/>
+                                    <text x="244" y="31" fill="#38BDF8" font-family="Inter, sans-serif" font-size="9" font-weight="bold" text-anchor="middle">19°C</text>
+                                    <rect x="30" y="51" width="240" height="7" rx="3" fill="#E0F2FE"/>
+                                    <path d="M80 70L74 80M150 70L150 81M220 70L226 80" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Información del Producto -->
+                        <div class="p-6">
+                            <div class="flex flex-wrap gap-1.5 mb-2.5">
+                                <span class="text-xs font-bold text-brand-primary bg-sky-50 px-2.5 py-1 rounded-md">
+                                    ${product.capacityLabel}
+                                </span>
+                                <span class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">
+                                    ${product.voltage}
+                                </span>
+                            </div>
+
+                            <h3 class="text-xl font-extrabold text-brand-dark">${product.name}</h3>
+                            <p class="text-xs font-semibold text-emerald-700 mt-1 flex items-center gap-1">
+                                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                                ${product.typeLabel}
+                            </p>
+
+                            <ul class="mt-4 space-y-1.5">
+                                ${product.features.map(feat => `
+                                    <li class="text-xs text-slate-600 flex items-center gap-2">
+                                        <i data-lucide="check" class="w-3.5 h-3.5 text-sky-500 shrink-0"></i>
+                                        <span>${feat}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Precio y Acciones -->
+                    <div class="px-6 pb-6 pt-3 border-t border-slate-100">
+                        <div class="mb-4">
+                            <span class="text-xs text-slate-400 block">Precio de contado (IVA inc.)</span>
+                            <span class="text-2xl font-extrabold text-brand-dark">${formatMXN(product.price)}</span>
+                        </div>
+
+                        <div class="grid grid-cols-5 gap-2">
+                            <button onclick="addToCart(${product.id})" class="col-span-3 flex items-center justify-center gap-1.5 bg-brand-primary hover:bg-sky-700 text-white text-xs sm:text-sm font-bold py-3 px-3 rounded-xl shadow-sm transition-colors">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                <span>Agregar</span>
+                            </button>
+                            <a href="https://wa.me/526861445705?text=${whatsappSingleText}" target="_blank" class="col-span-2 flex items-center justify-center gap-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold py-3 px-2 rounded-xl transition-colors" title="Cotizar directo por WhatsApp">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Reinicializar iconos de Lucide en elementos nuevos
+            lucide.createIcons();
+        }
+
+        // Control de botones de filtro
+        function filterProducts(filter) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.className = 'filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-dark text-white shadow-md transition-all';
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-brand-primary transition-all';
+                }
+            });
+            renderProducts(filter);
+        }
+
+        // ==================== LÓGICA DE CALCULADORA ====================
+        function calculateCapacity() {
+            const area = parseInt(document.getElementById('calc-area').value);
+            const people = parseInt(document.getElementById('calc-people').value);
+            const heatLevel = document.querySelector('input[name="heat-level"]:checked').value;
+
+            document.getElementById('area-display').textContent = `${area} m²`;
+            document.getElementById('people-display').textContent = `${people} ${people === 1 ? 'persona' : 'personas'}`;
+
+            // Factor BTU por m² adaptado a climas cálidos (Mexicali)
+            let factor = 750; // Clima Mexicali estándar
+            if (heatLevel === 'normal') factor = 620;
+            if (heatLevel === 'extremo') factor = 900;
+
+            // 500 BTU extra por cada persona adicional después de 2
+            const extraPeopleBtu = people > 2 ? (people - 2) * 500 : 0;
+            const totalBtuNeeded = (area * factor) + extraPeopleBtu;
+
+            let tonsText = "";
+            let btuText = "";
+            let adviceText = "";
+            let btnText = "";
+
+            if (totalBtuNeeded <= 13500) {
+                tonsText = "1 Tonelada";
+                btuText = "12,000 BTU/h";
+                currentRecommendedFilter = "1ton";
+                btnText = "Ver Equipos de 1 Tonelada";
+                adviceText = `Para ${area} m², un equipo de 1 Tonelada es ideal. Si la habitación recibe sol por la tarde en Mexicali, te recomendamos elegir tecnología Inverter.`;
+            } else if (totalBtuNeeded <= 20000) {
+                tonsText = "1.5 Toneladas";
+                btuText = "18,000 BTU/h";
+                currentRecommendedFilter = "1.5ton";
+                btnText = "Ver Equipos de 1.5 Toneladas";
+                adviceText = `Para ${area} m² en clima cálido de Mexicali, un equipo de 1.5 Toneladas (220V) garantiza enfriamiento rápido y menor consumo eléctrico.`;
+            } else if (totalBtuNeeded <= 26500) {
+                tonsText = "2 Toneladas";
+                btuText = "24,000 BTU/h";
+                currentRecommendedFilter = "2ton";
+                btnText = "Ver Equipos de 2 Toneladas";
+                adviceText = `Para espacios amplios de ${area} m², necesitas la potencia de 2 Toneladas (220V) para mantener una temperatura fresca todo el verano.`;
+            } else {
+                tonsText = "3+ Toneladas";
+                btuText = "36,000 BTU/h o Central";
+                currentRecommendedFilter = "all";
+                btnText = "Cotizar Equipo Central / Paquete";
+                adviceText = `Para ${area} m² recomendamos combinar dos minisplits de 1.5 o 2 Toneladas, o instalar un equipo central. ¡Contáctanos para asesoría sin costo!`;
+            }
+
+            document.getElementById('result-tons').textContent = tonsText;
+            document.getElementById('result-btu').textContent = btuText;
+            document.getElementById('result-advice').textContent = adviceText;
+            document.getElementById('result-btn-text').textContent = btnText;
+        }
+
+        function filterByCalculation() {
+            if (currentRecommendedFilter === 'all') {
+                document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                filterProducts(currentRecommendedFilter);
+                document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // ==================== LÓGICA DEL CARRITO ====================
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartBadge();
+            renderCart();
+            showToast(`"${product.name}" agregado a tu cotización`);
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+
+            updateCartBadge();
+            renderCart();
+        }
+
+        function updateCartBadge() {
+            const badge = document.getElementById('cart-badge');
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            
+            if (totalItems > 0) {
+                badge.textContent = totalItems;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const footer = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-700">Tu cotización está vacía</h4>
+                        <p class="text-sm text-slate-500 mt-1 max-w-xs">
+                            Agrega equipos desde el catálogo para calcular tu total y enviarlo por WhatsApp.
+                        </p>
+                        <button onclick="toggleCart()" class="mt-6 px-5 py-2.5 bg-brand-primary text-white text-sm font-bold rounded-xl">
+                            Explorar Catálogo
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            container.innerHTML = cart.map(item => `
+                <div class="p-4 rounded-2xl border border-slate-200 bg-white flex justify-between items-center gap-3">
+                    <div class="flex-1 min-w-0">
+                        <span class="text-[11px] font-bold text-brand-primary uppercase">${item.brand} • ${item.voltage}</span>
+                        <h4 class="text-sm font-bold text-brand-dark truncate">${item.name}</h4>
+                        <p class="text-xs text-slate-500">${item.capacityLabel}</p>
+                        <p class="text-sm font-extrabold text-slate-800 mt-1">${formatMXN(item.price * item.qty)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+                        <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white text-slate-700 font-bold shadow-xs hover:bg-slate-50">-</button>
+                        <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+                        <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white text-slate-700 font-bold shadow-xs hover:bg-slate-50">+</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Cálculos de totales
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const totalUnits = cart.reduce((sum, item) => sum + item.qty, 0);
+            const includeInstall = document.getElementById('include-installation').checked;
+            const installCost = includeInstall ? totalUnits * 2200 : 0;
+            const total = subtotal + installCost;
+
+            document.getElementById('cart-subtotal').textContent = formatMXN(subtotal);
+            
+            const installRow = document.getElementById('installation-row');
+            if (includeInstall) {
+                installRow.classList.remove('hidden');
+                document.getElementById('cart-installation-cost').textContent = formatMXN(installCost);
+            } else {
+                installRow.classList.add('hidden');
+            }
+
+            document.getElementById('cart-total').textContent = formatMXN(total);
+            lucide.createIcons();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                renderCart();
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // Enviar pedido del carrito a WhatsApp con formato prellenado
+        function checkoutWhatsApp(phone) {
+            if (cart.length === 0) return;
+
+            const includeInstall = document.getElementById('include-installation').checked;
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const totalUnits = cart.reduce((sum, item) => sum + item.qty, 0);
+            const installCost = includeInstall ? totalUnits * 2200 : 0;
+            const total = subtotal + installCost;
+
+            let message = `Hola *Aires del Desierto* (Mexicali), me gustaría solicitar cotización/pedido de los siguientes equipos:\n\n`;
+            
+            cart.forEach(item => {
+                message += `• ${item.qty}x *${item.name}* (${item.capacityLabel}, ${item.voltage}) - ${formatMXN(item.price * item.qty)}\n`;
+            });
+
+            if (includeInstall) {
+                message += `\n• Servicio: *Incluir Instalación Básica* (${totalUnits} equipo/s) - ${formatMXN(installCost)}\n`;
+            }
+
+            message += `\n*Total Estimado: ${formatMXN(total)}*\n\n¿Tienen disponibilidad para entrega/instalación en Mexicali?`;
+
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // ==================== FORMULARIO Y UI AUXILIAR ====================
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            showToast(`¡Gracias ${name}! Tu solicitud fue registrada. Te contactaremos pronto.`);
+            e.target.reset();
+        }
+
+        function sendContactToWhatsApp() {
+            const name = document.getElementById('contact-name').value || 'Cliente';
+            const phone = document.getElementById('contact-phone').value || 'No especificado';
+            const service = document.getElementById('contact-service').value;
+            const zone = document.getElementById('contact-zone').value || 'Mexicali';
+            const details = document.getElementById('contact-message').value || 'Sin comentarios adicionales';
+
+            const text = `Hola *Aires del Desierto*, solicito información:\n\n` +
+                         `• *Nombre:* ${name}\n` +
+                         `• *Teléfono:* ${phone}\n` +
+                         `• *Servicio:* ${service}\n` +
+                         `• *Zona:* ${zone}\n` +
+                         `• *Detalles:* ${details}`;
+
+            window.open(`https://wa.me/526861445705?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = message;
+            
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // Inicialización al cargar
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+            calculateCapacity();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
